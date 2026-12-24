@@ -15,5 +15,5 @@ jobs:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         run: |
           echo "Morphe Manager amont: $(gh api repos/MorpheApp/morphe-manager/releases/latest --jq .tag_name)"
-          echo "MicroG RE amont: $(gh api repos/MorpheApp/MicroG-RE/releases/latest --jq .tag_name)"
+          echo "MicroG RE amont: $(gh api repos/MorpheApp/MicroG-RE/releases?per_page=1 --jq .[0].tag_name)"
           echo "Si nouvelle version: les workflows Extended recompilent, puis Duo est refusionnée avec les deux nouvelles APK."
