@@ -1,0 +1,7 @@
+name: Feature
+labels: [enhancement]
+body:
+  - type: textarea
+    id: desc
+    attributes: {label: Description}
+    validations: {required: true}
