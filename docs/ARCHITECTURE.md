@@ -6,8 +6,8 @@
 2. Dépôt public : vitrine, documentation, JSON OTA, releases signées. Aucun secret.
 3. Dépôt privé de travail : scripts de patch et workflow de compilation séquentielle avec cache.
 4. Compilation : clone des bases amont Morphe Manager (GPL-3.0) et MicroG RE (Apache-2.0), application des patchs Extended, MicroG arm64 sans icône, signature clé stable hors dépôt, publication OTA.
-5. Applications stables depuis Duo 2.0.0 : Morphe Manager stable + MicroG RE stable ; le choix preview du manager est masqué, mais la sélection des patchs preview reste disponible dans Sources.
-6. Huawei : dans MicroG stable 7.6.2, le service d'origine reste présent mais le bouton de connexion est masqué. Sa disparition observée vient du nouveau MicroG 8.0.0-dev.1 officiel, qui change aussi de package (`app.morphe.android.gms`) ; Duo stable garde l'ancien package `app.revanced.android.gms`.
+5. Depuis Duo 2.1.0 : Morphe Manager stable + MicroG RE Extended recompilé depuis la dernière dev officielle (8.0.0-dev.1, `app.morphe.android.gms`) ; aucun choix de canal dans Duo, sélection des patchs preview dans Sources. Asset MicroG en release = secours manuel seulement.
+6. Huawei : bouton masqué, service d'origine conservé dans le code MicroG Extended. Ancien package `app.revanced.android.gms` et nouveau `app.morphe.android.gms` peuvent coexister ; ne pas désinstaller l'ancien avant copie des comptes si migration officielle.
 
 ## Possible / limitations
 
@@ -26,8 +26,8 @@ Préparé avec l'aide d'une IA et testé par moi-même.
 2. Public repository: showcase, documentation, OTA JSON, signed releases. No secret.
 3. Private work repository: patch scripts and sequential cached build workflow.
 4. Build: clone upstream Morphe Manager (GPL-3.0) and MicroG RE (Apache-2.0), apply Extended patches, arm64 no-icon MicroG, stable signing key outside the repository, OTA publication.
-5. Stable applications since Duo 2.0.0: stable Morphe Manager + stable MicroG RE; the manager preview choice is hidden, but preview patch selection remains available in Sources.
-6. Huawei: in stable MicroG 7.6.2 the original service remains present but its sign-in button is hidden. Its observed disappearance comes from official new MicroG 8.0.0-dev.1, which also changes package (`app.morphe.android.gms`); stable Duo keeps the old `app.revanced.android.gms` package.
+5. Since Duo 2.1.0: stable Morphe Manager + MicroG RE Extended rebuilt from the latest official dev (8.0.0-dev.1, `app.morphe.android.gms`); no channel choice in Duo, preview patch selection in Sources. MicroG release asset = manual fallback only.
+6. Huawei: button hidden, original service kept in MicroG Extended code. Old `app.revanced.android.gms` and new `app.morphe.android.gms` packages can coexist; do not uninstall the old one before accounts are copied if following the official migration.
 
 ## Possible / limitations
 
