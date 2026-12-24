@@ -1,0 +1,54 @@
+name: Build Extended (Morphe Manager Extended + MicroG RE Extended)
+# Manuel seulement. Projet privé, artefacts privés. Aucune publication.
+# Ordre Lucas : 1 Morphe Manager + forks, 2 MicroG RE + forks en parallèle, 3 fusion Duo.
+on:
+  workflow_dispatch:
+permissions: {contents: read}
+jobs:
+  morphe-manager-extended:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-java@v4
+        with: {distribution: temurin, java-version: "21"}
+      - name: Clone upstream Morphe Manager + BlazeFTL fork (référence patchs)
+        run: |
+          git clone --depth 1 https://github.com/MorpheApp/morphe-manager.git upstream-morphe
+          git clone --depth 1 https://github.com/BlazeFTL/Morphe_Fork.git fork-blazeftl || true
+          ls upstream-morphe fork-blazeftl || true
+      - name: Build Morphe Manager Extended (base officielle, patchs BlazeFTL à appliquer)
+        working-directory: upstream-morphe
+        run: ./gradlew assembleRelease --stacktrace || ./gradlew assembleDebug --stacktrace
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with: {name: morphe-manager-extended, path: "upstream-morphe/**/outputs/**/*.apk", if-no-files-found: warn}
+  microg-re-extended:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-java@v4
+        with: {distribution: temurin, java-version: "21"}
+      - name: Clone upstream MicroG RE (BYD déjà fusionné amont)
+        run: git clone --depth 1 https://github.com/MorpheApp/MicroG-RE.git upstream-microg
+      - name: Build MicroG RE Extended (base officielle recompilée)
+        working-directory: upstream-microg
+        run: ./gradlew assembleRelease --stacktrace || ./gradlew assembleDebug --stacktrace
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with: {name: microg-re-extended, path: "upstream-microg/**/outputs/**/*.apk", if-no-files-found: warn}
+  duo:
+    needs: [morphe-manager-extended, microg-re-extended]
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-java@v4
+        with: {distribution: temurin, java-version: "21"}
+      - name: Fusion Duo (télécharge embarqués stables en attendant artefacts Extended signés)
+        run: python3 scripts/download_embedded.py && ./build.sh
+        env:
+          KEYSTORE_B64: ${{ secrets.MIXED_KEYSTORE_B64 }}
+          KEYSTORE_PASSWORD: ${{ secrets.MIXED_KEYSTORE_PASSWORD }}
+          KEY_ALIAS: ${{ secrets.MIXED_KEY_ALIAS }}
+          KEY_PASSWORD: ${{ secrets.MIXED_KEY_PASSWORD }}
+      - uses: actions/upload-artifact@v4
+        with: {name: morphe-extended-duo, path: "dist/*.apk", if-no-files-found: warn}
