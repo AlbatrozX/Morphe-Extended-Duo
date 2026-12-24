@@ -1,0 +1,16 @@
+name: Attach release APK
+on:
+  workflow_dispatch:
+    inputs:
+      url: {required: true, type: string}
+      tag: {required: true, type: string}
+      name: {required: true, type: string}
+permissions: {contents: write}
+jobs:
+  attach:
+    runs-on: ubuntu-latest
+    steps:
+      - run: curl -fL "${{ inputs.url }}" -o "${{ inputs.name }}"
+      - run: sha256sum "${{ inputs.name }}" && ls -lh "${{ inputs.name }}"
+      - env: {GH_TOKEN: "${{ github.token }}"}
+        run: gh release upload "${{ inputs.tag }}" "${{ inputs.name }}" --clobber --repo "${{ github.repository }}"
