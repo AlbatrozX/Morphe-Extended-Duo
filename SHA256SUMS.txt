@@ -1,1 +1,2 @@
-c8a07575bc2ba6e76b427cc92d278d1224f66b9ebfc0a6b9b36fae9b5e93181e  Morphe-Extended-Duo-1.8.0.apk
+036526a36a0f7fb24cccba3b7de62a9aff58fce20852e3f26d7a76d57ca60c46  Morphe-Extended-Duo-2.0.0.apk
+e0455b8b61690b73fcfa1b1b91b4ca72a59cb42ab8e7b52df76f935140c5bb90  MicroG-RE-Extended.apk
