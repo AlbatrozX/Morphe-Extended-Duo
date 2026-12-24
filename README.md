@@ -1,6 +1,6 @@
 # Français
 
-**Morphe Extended Duo 2.0.0 — stable uniquement**
+**Morphe Extended Duo 2.0.0 — applications stables, patchs preview sélectionnables**
 
 Préparé avec l'aide d'une IA et testé par moi-même.
 
@@ -22,7 +22,7 @@ Licence : GPL-3.0 (base Morphe Manager), MicroG RE Apache-2.0.
 
 # English
 
-**Morphe Extended Duo 2.0.0 — stable only**
+**Morphe Extended Duo 2.0.0 — stable applications, selectable preview patches**
 
 Prepared with the help of an AI and tested by myself.
 
