@@ -16,6 +16,10 @@ Fork non officiel de Lucas Soboul (AlbatrozX) : Morphe Manager Extended + MicroG
 
 Licence : GPL-3.0 (base Morphe Manager), MicroG RE Apache-2.0.
 
+![Aperçu](preview-fr.png)
+
+[Vitrine](https://albatrozx.github.io/Morphe-Extended-Duo/) · [Télécharger](https://github.com/AlbatrozX/Morphe-Extended-Duo/releases/latest) · [Structure réelle et limitations](docs/ARCHITECTURE.md)
+
 # English
 
 **Morphe Extended Duo — preview**
@@ -33,3 +37,7 @@ Unofficial fork by Lucas Soboul (AlbatrozX): Morphe Manager Extended + MicroG RE
 - No patched app bundled or distributed. Morphe name and logo not claimed, independent unaffiliated project.
 
 License: GPL-3.0 (Morphe Manager base), MicroG RE Apache-2.0.
+
+![Preview](preview-en.png)
+
+[Showcase](https://albatrozx.github.io/Morphe-Extended-Duo/) · [Download](https://github.com/AlbatrozX/Morphe-Extended-Duo/releases/latest) · [Real structure and limitations](docs/ARCHITECTURE.md)
