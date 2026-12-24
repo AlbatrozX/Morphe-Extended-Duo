@@ -1,0 +1,19 @@
+name: Vérification quotidienne Duo
+on:
+  workflow_dispatch:
+  schedule:
+    - cron: "17 5 * * *"
+permissions:
+  contents: write
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Rechercher les mises à jour amont (quotidien, pas en direct)
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          echo "Morphe Manager amont: $(gh api repos/MorpheApp/morphe-manager/releases/latest --jq .tag_name)"
+          echo "MicroG RE amont: $(gh api repos/MorpheApp/MicroG-RE/releases/latest --jq .tag_name)"
+          echo "Si nouvelle version: les workflows Extended recompilent, puis Duo est refusionnée avec les deux nouvelles APK."
