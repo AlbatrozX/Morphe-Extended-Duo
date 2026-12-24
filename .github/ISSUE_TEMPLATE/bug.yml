@@ -1,0 +1,7 @@
+name: Bug
+labels: [bug]
+body:
+  - type: textarea
+    id: desc
+    attributes: {label: Description}
+    validations: {required: true}
