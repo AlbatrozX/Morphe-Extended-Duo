@@ -10,7 +10,10 @@ jobs:
   attach:
     runs-on: ubuntu-latest
     steps:
-      - run: curl -fL "${{ inputs.url }}" -o "${{ inputs.name }}"
+      - run: |
+          IFS=',' read -ra URLS <<< "${{ inputs.url }}"
+          : > "${{ inputs.name }}"
+          for u in "${URLS[@]}"; do curl -fL "$u" >> "${{ inputs.name }}"; done
       - run: sha256sum "${{ inputs.name }}" && ls -lh "${{ inputs.name }}"
       - env: {GH_TOKEN: "${{ github.token }}"}
         run: gh release upload "${{ inputs.tag }}" "${{ inputs.name }}" --clobber --repo "${{ github.repository }}"
