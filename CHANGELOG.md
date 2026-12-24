@@ -1,17 +1,15 @@
 # Français
 
 ## 1.7.0
-- Huawei totalement supprimé à la recompilation (bouton, flavor, HMS Maps).
-- Menus canal en tiroir Material 3 avec points d'activation, configuration actuelle dans l'encadré dynamique.
+- Bouton Huawei masqué, service Huawei d'origine gardé (compromis rapide).
+- Menus canal tiroir Material 3 points d'activation, configuration actuelle encadré dynamique.
 - Retour paramètres MicroG vers Duo, accueil MicroG supprimé en mode Duo.
-- MicroG arm64 seulement : APK fortement allégée.
-- Flag Shizuku, gestion installateurs, intégration système.
+- MicroG arm64 seulement : APK allégée. Flag Shizuku, installateurs.
 
 # English
 
 ## 1.7.0
-- Huawei fully removed at rebuild (button, flavor, HMS Maps).
-- Material 3 drawer channel menus with activation dots, current configuration in the dynamic card.
-- MicroG settings back returns to Duo, MicroG home removed in Duo mode.
-- arm64-only MicroG: much smaller APK.
-- Shizuku flag, installer management, system integration.
+- Huawei button hidden, original Huawei service kept (fast compromise).
+- Material 3 drawer channel menus, current configuration in dynamic card.
+- MicroG back returns to Duo, MicroG home removed in Duo mode.
+- arm64-only MicroG, Shizuku flag, installers.
