@@ -26,10 +26,10 @@ rm -rf "$ROOT/build"; mkdir -p "$ROOT/build/classes" "$ROOT/dist"
 javac -source 17 -target 17 -cp "$AJ" -d "$ROOT/build/classes" "$ROOT/app/src/main/java/com/albatrozx/morpheextendedduo/MainActivity.java"
 "$BT/d8" --lib "$AJ" --output "$ROOT/build" $(find "$ROOT/build/classes" -name '*.class')
 "$BT/aapt2" link -I "$AJ" --manifest "$ROOT/app/src/main/AndroidManifest.xml" -A "$ROOT/app/src/main/assets" -0 apk \
-  --min-sdk-version 26 --target-sdk-version 35 --version-code 10100 --version-name 1.1.0 -o "$ROOT/build/unsigned.apk"
+  --min-sdk-version 26 --target-sdk-version 35 --version-code 10200 --version-name 1.2.0 -o "$ROOT/build/unsigned.apk"
 cd "$ROOT/build" && zip -q unsigned.apk classes.dex
 "$BT/zipalign" -f -p 4 "$ROOT/build/unsigned.apk" "$ROOT/build/aligned.apk"
-OUT="$ROOT/dist/Morphe-Extended-Duo-1.1.0.apk"
+OUT="$ROOT/dist/Morphe-Extended-Duo-1.2.0.apk"
 "$BT/apksigner" sign --ks "$STORE" --ks-pass "pass:$SPW" --ks-key-alias "$ALIAS" --key-pass "pass:$KPW" \
   --v1-signing-enabled false --v2-signing-enabled true --v3-signing-enabled true --out "$OUT" "$ROOT/build/aligned.apk"
 "$BT/apksigner" verify --verbose --print-certs "$OUT"
