@@ -1,6 +1,6 @@
 # Français
 
-**Morphe Extended Duo — préversion (preview)**
+**Morphe Extended Duo 2.0.0 — stable uniquement**
 
 Préparé avec l'aide d'une IA et testé par moi-même.
 
@@ -8,7 +8,7 @@ Fork non officiel de Lucas Soboul (AlbatrozX) : Morphe Manager Extended + MicroG
 
 - Interface Morphe Manager classique, onglet **MicroG RE** en navigation basse.
 - MicroG RE **invisible** : variante sans icône, pas de page d'accueil, service géré depuis Duo, sous-paramètres seulement (chaque bouton ouvre son écran précis).
-- **4 combinaisons** réglables : Morphe Stable/Preview × MicroG Stable/Preview, canaux indépendants.
+- **Stable uniquement** : Morphe Manager stable + MicroG RE stable, aucun choix Stable/Preview.
 - BlazeFTL allégé : sources nettoyées et chargement parallèle facultatif seulement.
 - Détection automatique de l'architecture, double vérification avant installation.
 - Mise à jour Duo propre via ce dépôt GitHub (OTA), recherche quotidienne, jamais l'APK Morphe officiel incompatible.
@@ -22,7 +22,7 @@ Licence : GPL-3.0 (base Morphe Manager), MicroG RE Apache-2.0.
 
 # English
 
-**Morphe Extended Duo — preview**
+**Morphe Extended Duo 2.0.0 — stable only**
 
 Prepared with the help of an AI and tested by myself.
 
@@ -30,7 +30,7 @@ Unofficial fork by Lucas Soboul (AlbatrozX): Morphe Manager Extended + MicroG RE
 
 - Classic Morphe Manager interface, **MicroG RE** tab in bottom navigation.
 - **Invisible** MicroG RE: no-icon variant, no home page, service managed from Duo, sub-settings only.
-- **4 combinations**: Morphe Stable/Preview × MicroG Stable/Preview, independent channels.
+- **Stable only**: stable Morphe Manager + stable MicroG RE, no Stable/Preview choice.
 - Slim BlazeFTL: cleaned Sources and optional parallel loading only.
 - Automatic architecture detection, double verification before install.
 - Own Duo updates through this GitHub repository (OTA), daily check.
