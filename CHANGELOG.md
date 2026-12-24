@@ -1,5 +1,10 @@
 # Français
 
+## 2.1.0
+- MicroG RE Extended recompilé depuis la dernière dev officielle 8.0.0-dev.1 (package `app.morphe.android.gms`), invisible sans lanceur, bouton Huawei masqué, service d'origine conservé.
+- Paramètre Compte ajouté ; passerelle retour sous-paramètre MicroG directe vers Duo refaite ; mini-tuto une seule case sans flèches.
+- Morphe Manager stable, sélection des patchs preview conservée. Asset MicroG en release = secours manuel seulement.
+
 ## 2.0.0
 - Applications stables : Morphe Manager stable + MicroG RE stable ; sélection des patchs preview conservée dans Sources.
 - Dernière version officielle stable repatchée/modifiée automatiquement chaque jour, OTA Duo après signature/vérification.
@@ -14,6 +19,11 @@
 - Skip retour MicroG, interface native de mise à jour masquée.
 
 # English
+
+## 2.1.0
+- MicroG RE Extended rebuilt from latest official dev 8.0.0-dev.1 (package `app.morphe.android.gms`), invisible launcher-less, Huawei button hidden, original service kept.
+- Account setting added; MicroG sub-setting return gateway straight to Duo rebuilt; single-box mini-tutorial without arrows.
+- Stable Morphe Manager, preview patch selection kept. MicroG release asset = manual fallback only.
 
 ## 2.0.0
 - Stable applications: stable Morphe Manager + stable MicroG RE; preview patch selection kept in Sources.
