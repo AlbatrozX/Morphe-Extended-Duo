@@ -1,5 +1,21 @@
 # Français
 
+## 2.6.0 — 25 décembre 2026
+
+- MicroG RE Lite reconnu par Morphe Manager Extended, même installé manuellement ; plus d'incitation à désinstaller.
+- Bandeau de téléchargement PotHelper transitoire, effacé après téléchargement.
+- Navigation basse adaptative DPI / taille d'écran / taille d'écriture : libellés proportionnels et auto-réduits, plus de troncature « Applications » / « Paramètres ».
+
+# English
+
+## 2.6.0 — 25 December 2026
+
+- MicroG RE Lite recognized by Morphe Manager Extended, even when installed manually; no more uninstall prompt.
+- Transient PotHelper download banner, cleared after download.
+- Adaptive bottom navigation for DPI / screen size / font size: proportional auto-shrinking labels, no more truncated "Applications" / "Settings".
+
+# Français
+
 ## 2.2.0 — 25 déc. 2026
 - Optimisations stabilisantes : statut MicroG revérifié au retour, ancien+nouveau MicroG affichés, téléchargement SHA-256 vérifié, extraction atomique, version unique, compilation incrémentale, quotidien sauté si rien de nouveau, APK allégée.
 - Stabilizing optimizations: MicroG status rechecked on return, old+new MicroG shown, SHA-256 download check, atomic extraction, single version source, incremental build, daily skip, smaller APK.
