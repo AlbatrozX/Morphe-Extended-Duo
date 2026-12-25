@@ -1,6 +1,6 @@
 # Français
 
-**Morphe Manager Extended 2.5.0 — Morphe stable, MicroG RE officiel embarqué, bouton PotHelper officiel, patchs preview sélectionnables**
+**Morphe Manager Extended 2.8.0 — Morphe stable, MicroG RE officiel embarqué, bouton PotHelper officiel, patchs preview sélectionnables**
 
 Préparé avec l'aide d'une IA et testé par moi-même.
 
