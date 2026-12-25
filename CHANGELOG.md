@@ -1,5 +1,10 @@
 # Français
 
+## 2.2.0 — 25 déc. 2026
+- Optimisations stabilisantes : statut MicroG revérifié au retour, ancien+nouveau MicroG affichés, téléchargement SHA-256 vérifié, extraction atomique, version unique, compilation incrémentale, quotidien sauté si rien de nouveau, APK allégée.
+- Stabilizing optimizations: MicroG status rechecked on return, old+new MicroG shown, SHA-256 download check, atomic extraction, single version source, incremental build, daily skip, smaller APK.
+
+
 ## 2.1.0
 - MicroG RE Extended recompilé depuis la dernière dev officielle 8.0.0-dev.1 (package `app.morphe.android.gms`), invisible sans lanceur, bouton Huawei masqué, service d'origine conservé.
 - Paramètre Compte ajouté ; passerelle retour sous-paramètre MicroG directe vers Duo refaite ; mini-tuto une seule case sans flèches.
