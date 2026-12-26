@@ -1,5 +1,35 @@
 # Français
 
+## Morphe Manager Extended 2.8.2 — annonce accueil, tiroir add-on, téléchargement direct
+
+- Annonce de mise à jour restaurée en haut de l'écran d'accueil, comme à l'origine : « Mise à jour Morphe Manager Extended disponible », avec la version prête à installer affichée. La vérification se fait au lancement, même si les mises à jour automatiques sont désactivées.
+- Texte « Cortex détecté » supprimé complètement de l'onglet MicroG RE.
+- Informations de l'add-on dans un tiroir déroulant : bouton puzzle « Informations de l'add-on » à droite de « Vérifier les mises à jour », flèche bas pour ouvrir, flèche haut pour fermer. Le bloc affiche l'état réel de MicroG RE Lite, sa compatibilité et sa déclaration add-on intégrée à l'APK quand elle est présente.
+- Icône de vérification des mises à jour changée : cercles/flèches de synchronisation façon Windows Update, plus de loupe.
+- Menu « Choisir la version à patcher » supprimé toujours, y compris en mode expert et en file d'attente : on va directement à l'étape télécharger la version recommandée. Une copie déjà sauvegardée à la version recommandée est réutilisée directement dans tous les modes. Le choix expert des patchs reste disponible ailleurs.
+- Téléchargement automatique renforcé quand le site bloque : en-têtes et cookies suivis d'une page à l'autre, liens de redirection et formulaires reconnus, variante arm64/version recommandée préférée. Si le site bloque quand même la récupération automatique, sa page s'ouvre intégrée dans Morphe Manager Extended : un seul appui sur son bouton de téléchargement, le fichier est capté et repris automatiquement pour continuer le patch, sans se perdre dans un navigateur externe. Aucun contrôle anti-robot n'est contourné.
+- MicroG RE Lite 8.6 déclare son rôle d'application complémentaire dans son APK (meta-data `com.albatrozx.microg_re_lite.ROLE = companion-gms-service` + description Android). Morphe Manager Extended lit cette déclaration et l'affiche dans le tiroir add-on. C'est purement informatif : aucune permission, aucun comportement système modifié, invisibilité conservée.
+
+Préparé avec l'aide d'une IA et testé par moi-même.
+
+# English
+
+## Morphe Manager Extended 2.8.2 — home announcement, add-on drawer, direct download
+
+- Update announcement restored at the top of the home screen, as originally: “Morphe Manager Extended update available”, showing the version ready to install. The check runs at launch even if automatic updates are off.
+- “Cortex detected” text removed completely from the MicroG RE tab.
+- Add-on information in a dropdown drawer: puzzle button “Add-on information” to the right of “Check for updates”, down arrow to open, up arrow to close. The block shows the real MicroG RE Lite state, its compatibility and its built-in add-on declaration when present.
+- Update-check icon changed to sync circles/arrows like Windows Update, no more magnifying glass.
+- “Choose the version to patch” menu always removed, including expert mode and batch queue: straight to downloading the recommended version. A saved copy at the recommended version is reused directly in every mode. Expert patch selection remains available elsewhere.
+- Automatic download hardened when the site blocks it: headers and cookies followed across pages, redirect links and forms recognised, arm64/recommended variant preferred. If the site still blocks automatic retrieval, its page opens embedded inside Morphe Manager Extended: one tap on its download button, the file is captured and automatically resumed for patching, without getting lost in an external browser. No anti-bot control is bypassed.
+- MicroG RE Lite 8.6 declares its companion-app role inside its APK (meta-data `com.albatrozx.microg_re_lite.ROLE = companion-gms-service` plus Android description). Morphe Manager Extended reads this declaration and shows it in the add-on drawer. Purely informative: no permission, no system behaviour changed, invisibility preserved.
+
+Prepared with the help of an AI and tested by myself.
+
+---
+
+# Français
+
 ## 2.8.1 — 26 décembre 2026
 
 - Correctif : quand aucun MicroG n'est installé, l'installation par défaut est maintenant **MicroG RE Lite**, le projet de Lucas lié à son GitHub (AlbatrozX/MicroG-RE-Lite). Le bouton s'appelle « Installer MicroG RE Lite » et l'étape 2 de « Tout préparer automatiquement » télécharge aussi MicroG RE Lite depuis son flux public, avec empreinte SHA-256 vérifiée avant installation.
