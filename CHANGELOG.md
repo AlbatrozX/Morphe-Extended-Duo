@@ -1,5 +1,31 @@
 # Français
 
+## Morphe Manager Extended 2.8.4 — téléchargement manuel en fenêtre séparée
+
+- Le parcours de téléchargement redevient simple et manuel, comme dans l’application d’origine : après le clic sur « Télécharger », au moment de chercher l’APK, une fenêtre affiche un petit tutoriel qui explique où cliquer, puis le bouton « Télécharger l’APK » en bas ouvre le lien d’origine dans une fenêtre internet séparée, à côté de l’application, en mode WebView Android à la place du navigateur.
+- La page ne s’ouvre plus intégrée dans le dialogue et elle n’atterrit plus directement sur la page après le bouton « Télécharger » : on descend soi-même jusqu’au bouton « Télécharger » de la page et on appuie dessus manuellement, puis le fichier est repris automatiquement pour continuer le patch.
+- Le reste n’a pas été touché : version recommandée sélectionnée automatiquement, sans menu de choix de version, réutilisation directe de l’APK déjà présente dans Téléchargements, MicroG RE Lite par défaut et bouton PotHelper officiel.
+- Grand coup de refresh des deux projets : vitrine, sitemap et robots corrigés, licence GPL-3.0 et notice Morphe ajoutées, descriptions et sujets GitHub à jour, journaux des modifications complétés, notes de version réécrites en français avec les accents et les apostrophes, empreintes SHA-256 corrigées.
+- MicroG RE Lite n’est pas modifiée dans son code par cette version ; sa documentation et sa vitrine ont été mises à jour en 8.6.
+
+SHA-256 : `4226e38a2bb24e0469786357d4810d7e184c97198ef7c2e2b8e08af724dfe4d4`
+
+Préparé avec l’aide d’une IA et testé par moi-même.
+
+# English
+
+## Morphe Manager Extended 2.8.4 — manual download in a separate window
+
+- The download flow is simple and manual again, as in the original application: after tapping “Télécharger”, when it is time to find the APK, a window shows a small tutorial explaining where to tap, then the “Télécharger l’APK” button at the bottom opens the original link in a separate internet window, beside the application, using Android WebView instead of the browser.
+- The page no longer opens embedded inside the dialog and no longer lands directly on the page after the “Download” button: you scroll down to the page’s own “Download” button and tap it manually, then the file is resumed automatically to continue patching.
+- Everything else is untouched: recommended version selected automatically, no version-choice menu, direct reuse of an APK already in Downloads, MicroG RE Lite by default and the official PotHelper button.
+- Big refresh of both projects: showcase, sitemap and robots fixed, GPL-3.0 licence and Morphe notice added, GitHub descriptions and topics updated, changelogs completed, release notes rewritten in French with accents and apostrophes, SHA-256 fingerprints fixed.
+- MicroG RE Lite’s code is not changed by this version; its documentation and showcase were updated to 8.6.
+
+SHA-256: `4226e38a2bb24e0469786357d4810d7e184c97198ef7c2e2b8e08af724dfe4d4`
+
+Prepared with the help of an AI and tested by myself.
+
 ## Morphe Manager Extended 2.8.3 — page de téléchargement direct intégrée
 
 - Quand le site bloque le téléchargement automatique, la WebView interne n'ouvre plus la page de variante pleine de publicités (TikTok et autres encarts qui déconnent). Elle ouvre directement, physiquement et visiblement, la page de téléchargement direct après le bouton « Télécharger » : c'est cette ouverture réelle que le site prend en compte (cookies, compte à rebours, validation de la page).
@@ -85,6 +111,66 @@ Préparé avec l'aide d'une IA et testé par moi-même.
 Prepared with the help of an AI and tested by myself.
 
 # Français
+
+## Morphe Manager Extended 2.8.0 — parcours débutant automatisé
+
+- Version recommandée sélectionnée automatiquement, dernière APK téléchargée détectée, configuration JSON importable et exportable avec rappel de reconnexion au compte YouTube classique, retour arrière masqué en bas de l’écran, mentions « source inconnue » et Play Protect expliquées, compatibilité Android 10 et plus récent.
+
+Préparé avec l’aide d’une IA et testé par moi-même.
+
+## Morphe Manager Extended 2.8.0 — automated beginner flow
+
+- Recommended version selected automatically, latest downloaded APK detected, JSON configuration import and export with a reminder to sign back in to the classic YouTube account, rollback hidden at the bottom of the screen, “unknown source” and Play Protect notices explained, Android 10 and newer supported.
+
+Prepared with the help of an AI and tested by myself.
+
+## Morphe Manager Extended 2.7.0 — onglet MicroG simplifié
+
+- Carte MicroG courte, soit MicroG RE Lite, soit l’officiel, jamais les deux mélangés. Petit bouton « Vérifier les mises à jour » en haut de la carte, vérification automatique chaque semaine, bouton d’installation de la mise à jour seulement quand une mise à jour existe vraiment.
+
+Préparé avec l’aide d’une IA et testé par moi-même.
+
+## Morphe Manager Extended 2.7.0 — simplified MicroG tab
+
+- Short MicroG card: either MicroG RE Lite or the official build, never both mixed together. Small “Vérifier les mises à jour” button at the top of the card, automatic weekly check, and the update install button only appears when an update really exists.
+
+Prepared with the help of an AI and tested by myself.
+
+## Morphe Manager Extended 2.5.0 — renommage et passerelle MicroG
+
+- L’application s’appelle Morphe Manager Extended, plus Duo, et le dépôt public GitHub a été renommé en conséquence. PotHelper est bien l’application dédiée officielle de MorpheApp, téléchargée depuis son GitHub officiel.
+
+Préparé avec l’aide d’une IA et testé par moi-même.
+
+## Morphe Manager Extended 2.5.0 — rename and MicroG gateway
+
+- The application is now called Morphe Manager Extended, no longer Duo, and the public GitHub repository was renamed accordingly. PotHelper is MorpheApp’s official companion application, downloaded from its official GitHub.
+
+Prepared with the help of an AI and tested by myself.
+
+## Morphe Manager Extended 2.4.0 — bouton PoToken
+
+- Section « PoToken (PotHelper) » dans l’onglet MicroG RE, juste sous les mises à jour MicroG : le bouton télécharge la dernière version officielle de PotHelper, vérifie son empreinte SHA-256, puis ouvre l’installateur Android. Application dédiée installée à côté de MicroG, sans fusion et sans intégration de clés.
+
+Préparé avec l’aide d’une IA et testé par moi-même.
+
+## Morphe Manager Extended 2.4.0 — PoToken button
+
+- “PoToken (PotHelper)” section in the MicroG RE tab, just below the MicroG updates: the button downloads the latest official PotHelper, verifies its SHA-256 fingerprint, then opens the Android installer. A dedicated application installed beside MicroG, with no fusion and no key integration.
+
+Prepared with the help of an AI and tested by myself.
+
+## Morphe Manager Extended 2.3.0 — MicroG officiel embarqué et intitulés corrigés
+
+- MicroG RE officiel embarqué tel quel, jamais re-signé, parce que les patchs officiels YouTube et YouTube Music vérifient sa signature. Indication « Installer MicroG d’abord » sur les cartes YouTube et YouTube Music quand MicroG reconnu est absent. Intitulés de la navigation basse toujours affichés.
+
+Préparé avec l’aide d’une IA et tested by myself.
+
+## Morphe Manager Extended 2.3.0 — embedded official MicroG and fixed labels
+
+- Official MicroG RE embedded as-is, never re-signed, because the official YouTube and YouTube Music patches verify its signature. “Installer MicroG d’abord” hint on the YouTube and YouTube Music cards when a recognized MicroG is missing. Bottom navigation labels always shown.
+
+Prepared with the help of an AI and tested by myself.
 
 ## 2.6.0 — 25 décembre 2026
 
