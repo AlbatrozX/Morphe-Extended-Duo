@@ -1,5 +1,27 @@
 # Français
 
+## 2.8.1 — 26 décembre 2026
+
+- Correctif : quand aucun MicroG n'est installé, l'installation par défaut est maintenant **MicroG RE Lite**, le projet de Lucas lié à son GitHub (AlbatrozX/MicroG-RE-Lite). Le bouton s'appelle « Installer MicroG RE Lite » et l'étape 2 de « Tout préparer automatiquement » télécharge aussi MicroG RE Lite depuis son flux public, avec empreinte SHA-256 vérifiée avant installation.
+- Avant ce correctif, ces deux parcours installaient en silence le MicroG RE officiel embarqué (« Morphe MicroG »). Ce n'est plus le défaut : le MicroG RE officiel (Morphe MicroG) embarqué reste uniquement en secours clairement étiqueté, dans les paramètres avancés masqués et le retour arrière.
+- Les deux variantes restent reconnues (MicroG RE Lite signée Lucas et MicroG RE officiel). Avertissement honnête inchangé : YouTube patché peut afficher un avertissement de signature avec Lite, c'est normal.
+- MicroG RE Lite elle-même n'est pas modifiée par cette version.
+
+Préparé avec l'aide d'une IA et testé par moi-même.
+
+# English
+
+## 2.8.1 — 26 December 2026
+
+- Fix: when no MicroG is installed, the default install is now **MicroG RE Lite**, Lucas's project linked to his GitHub (AlbatrozX/MicroG-RE-Lite). The button reads "Installer MicroG RE Lite" and step 2 of "Tout préparer automatiquement" also downloads MicroG RE Lite from its public feed, with the SHA-256 fingerprint verified before install.
+- Before this fix, both flows silently installed the embedded official MicroG RE ("Morphe MicroG"). That is no longer the default: the embedded official MicroG RE (Morphe MicroG) remains only as a clearly labelled fallback, in the hidden advanced settings and rollback.
+- Both variants stay recognized (MicroG RE Lite signed by Lucas and official MicroG RE). Honest warning unchanged: patched YouTube may show a signature warning with Lite, that is normal.
+- MicroG RE Lite itself is not changed by this release.
+
+Prepared with the help of an AI and tested by myself.
+
+# Français
+
 ## 2.6.0 — 25 décembre 2026
 
 - MicroG RE Lite reconnu par Morphe Manager Extended, même installé manuellement ; plus d'incitation à désinstaller.
