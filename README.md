@@ -1,12 +1,13 @@
 # Français
 
-**Morphe Manager Extended 2.8.0 — Morphe stable, MicroG RE officiel embarqué, bouton PotHelper officiel, patchs preview sélectionnables**
+**Morphe Manager Extended 2.8.1 — Morphe stable, MicroG RE Lite par défaut, MicroG RE officiel embarqué en secours, bouton PotHelper officiel, patchs preview sélectionnables**
 
 Préparé avec l'aide d'une IA et testé par moi-même.
 
 Fork non officiel de Lucas Soboul (AlbatrozX) : **Morphe Manager Extended** (anciennement Morphe Extended Duo), package inchangé, package `com.albatrozx.morpheextendedduo`, installation à côté du Morphe Manager classique.
 
 - Interface Morphe Manager classique, onglet **MicroG RE** en navigation basse.
+- **MicroG RE Lite par défaut (2.8.1)** : quand aucun MicroG n'est installé, « Installer MicroG RE Lite » et l'étape 2 de « Tout préparer automatiquement » téléchargent MicroG RE Lite, le projet de Lucas lié à son GitHub (AlbatrozX/MicroG-RE-Lite), empreinte SHA-256 vérifiée. Le MicroG RE officiel (Morphe MicroG) embarqué n'est plus installé en silence : il reste uniquement en secours clairement étiqueté dans les paramètres avancés masqués / retour arrière. YouTube patché peut afficher un avertissement de signature avec Lite : c'est normal.
 - MicroG RE **invisible** : variante sans icône, pas de page d'accueil, service géré depuis Morphe Manager Extended, sous-paramètres seulement (chaque bouton ouvre son écran précis).
 - **Versions** : Morphe Manager stable + MicroG RE Extended recompilé depuis la dernière dev officielle (8.0.0-dev.1, package `app.morphe.android.gms`), aucun choix de canal ; sélection des patchs preview conservée dans Sources.
 - **Asset MicroG-RE-Extended.apk en release** : secours manuel seulement, au cas où. Normalement MicroG s'installe depuis Morphe Manager Extended. Clone Extended signé Lucas Soboul (pas la signature officielle), bouton Huawei masqué, service Huawei d'origine conservé.
@@ -20,17 +21,18 @@ Licence : GPL-3.0 (base Morphe Manager), MicroG RE Apache-2.0.
 
 ![Aperçu](preview-fr.png)
 
-[Vitrine](https://albatrozx.github.io/Morphe-Extended-Duo/) · [Télécharger](https://github.com/AlbatrozX/Morphe-Extended-Duo/releases/latest) · [Structure réelle et limitations](docs/ARCHITECTURE.md)
+[Vitrine](https://albatrozx.github.io/Morphe-Manager-Extended/) · [Télécharger](https://github.com/AlbatrozX/Morphe-Manager-Extended/releases/latest) · [Structure réelle et limitations](docs/ARCHITECTURE.md)
 
 # English
 
-**Morphe Manager Extended 2.5.0 — stable Morphe, embedded official MicroG RE, official PotHelper button, selectable preview patches**
+**Morphe Manager Extended 2.8.1 — stable Morphe, MicroG RE Lite by default, embedded official MicroG RE as fallback, official PotHelper button, selectable preview patches**
 
 Prepared with the help of an AI and tested by myself.
 
 Unofficial fork by Lucas Soboul (AlbatrozX): Morphe Manager Extended + MicroG RE Extended in **one single application**, package `com.albatrozx.morpheextendedduo`, installs beside the classic Morphe Manager.
 
 - Classic Morphe Manager interface, **MicroG RE** tab in bottom navigation.
+- **MicroG RE Lite by default (2.8.1)**: when no MicroG is installed, "Installer MicroG RE Lite" and step 2 of "Tout préparer automatiquement" download MicroG RE Lite, Lucas's project linked to his GitHub (AlbatrozX/MicroG-RE-Lite), SHA-256 fingerprint verified. The embedded official MicroG RE (Morphe MicroG) is no longer installed silently: it remains only as a clearly labelled fallback in the hidden advanced settings / rollback. Patched YouTube may show a signature warning with Lite: that is normal.
 - **Invisible** MicroG RE: no-icon variant, no home page, service managed from Morphe Manager Extended, sub-settings only.
 - **Versions**: stable Morphe Manager + MicroG RE Extended rebuilt from the latest official dev (8.0.0-dev.1, package `app.morphe.android.gms`), no channel choice; preview patch selection kept in Sources.
 - **MicroG-RE-Extended.apk release asset**: manual fallback only, just in case. MicroG normally installs from Morphe Manager Extended. Extended clone signed by Lucas Soboul (not the official signature), Huawei button hidden, original Huawei service kept.
@@ -44,7 +46,7 @@ License: GPL-3.0 (Morphe Manager base), MicroG RE Apache-2.0.
 
 ![Preview](preview-en.png)
 
-[Showcase](https://albatrozx.github.io/Morphe-Extended-Duo/) · [Download](https://github.com/AlbatrozX/Morphe-Extended-Duo/releases/latest) · [Real structure and limitations](docs/ARCHITECTURE.md)
+[Showcase](https://albatrozx.github.io/Morphe-Manager-Extended/) · [Download](https://github.com/AlbatrozX/Morphe-Manager-Extended/releases/latest) · [Real structure and limitations](docs/ARCHITECTURE.md)
 
 ## Installation simple et sécurité (débutants)
 
