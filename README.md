@@ -2,7 +2,7 @@
 
 **Morphe Manager Extended 2.8.6 — Morphe stable, MicroG RE Lite par défaut, MicroG RE officiel embarqué en secours, bouton PotHelper officiel, patchs preview sélectionnables**
 
-Préparé avec l’aide d’une IA et testé par moi-même.
+Préparé avec l'aide d'une IA et testé par moi-même.
 
 Fork non officiel de Lucas Soboul (AlbatrozX) : **Morphe Manager Extended** (anciennement Morphe Extended Duo), package inchangé, package `com.albatrozx.morpheextendedduo`, installation à côté du Morphe Manager classique.
 
@@ -26,6 +26,15 @@ Licence : GPL-3.0 (base Morphe Manager), MicroG RE Apache-2.0.
 ![Aperçu](preview-fr.png)
 
 [Vitrine](https://albatrozx.github.io/Morphe-Manager-Extended/) · [Télécharger](https://github.com/AlbatrozX/Morphe-Manager-Extended/releases/latest) · [Structure réelle et limitations](docs/ARCHITECTURE.md)
+
+## Installation simple et sécurité (débutants)
+
+- **Android 10 et plus récent** sont pris en charge (l'application demande au minimum une version plus ancienne, donc Android 10+ fonctionne).
+- Téléchargez l'APK **uniquement** depuis les releases GitHub de Lucas Soboul (AlbatrozX) : Morphe Manager Extended et MicroG RE Lite se mettent à jour depuis leurs dépôts GitHub respectifs, liés entre eux par la passerelle Paramètres MicroG intégrée.
+- Android peut afficher « source inconnue » ou un avertissement Play Protect : c'est normal pour une application installée hors Play Store. Aucun contournement n'est fait : Android garde ses avertissements et vous confirmez chaque installation.
+- Vérifiez l'empreinte **SHA-256** publiée avec chaque release et la signature stable de Lucas avant d'installer un fichier venu d'ailleurs. Ne téléchargez jamais ces applications depuis un site tiers.
+- Projet indépendant et non officiel, sans affiliation avec Morphe, microG, Google ou YouTube. Licences des projets d'origine respectées (voir LICENSE / NOTICE). Aucun YouTube patché n'est intégré ni distribué.
+- Parcours débutant : « Tout préparer automatiquement » guide la première installation, la version recommandée est sélectionnée automatiquement, le téléchargement se fait dans l'application (fenêtre guidée) et le fichier téléchargé est repris automatiquement pour continuer le patch.
 
 # English
 
@@ -53,15 +62,6 @@ License: GPL-3.0 (Morphe Manager base), MicroG RE Apache-2.0.
 ![Preview](preview-en.png)
 
 [Showcase](https://albatrozx.github.io/Morphe-Manager-Extended/) · [Download](https://github.com/AlbatrozX/Morphe-Manager-Extended/releases/latest) · [Real structure and limitations](docs/ARCHITECTURE.md)
-
-## Installation simple et sécurité (débutants)
-
-- **Android 10 et plus récent** sont pris en charge (l'application demande au minimum une version plus ancienne, donc Android 10+ fonctionne).
-- Téléchargez l'APK **uniquement** depuis les releases GitHub de Lucas Soboul (AlbatrozX) : Morphe Manager Extended et MicroG RE Lite se mettent à jour depuis leurs dépôts GitHub respectifs, liés entre eux par la passerelle Paramètres MicroG intégrée.
-- Android peut afficher « source inconnue » ou un avertissement Play Protect : c'est normal pour une application installée hors Play Store. Aucun contournement n'est fait : Android garde ses avertissements et vous confirmez chaque installation.
-- Vérifiez l'empreinte **SHA-256** publiée avec chaque release et la signature stable de Lucas avant d'installer un fichier venu d'ailleurs. Ne téléchargez jamais ces applications depuis un site tiers.
-- Projet indépendant et non officiel, sans affiliation avec Morphe, microG, Google ou YouTube. Licences des projets d'origine respectées (voir LICENSE / NOTICE). Aucun YouTube patché n'est intégré ni distribué.
-- Parcours débutant : « Tout préparer automatiquement » guide la première installation, la version recommandée est sélectionnée automatiquement, le téléchargement se fait dans l'application (fenêtre guidée) et le fichier téléchargé est repris automatiquement pour continuer le patch.
 
 ## Easy install and safety (beginners)
 
