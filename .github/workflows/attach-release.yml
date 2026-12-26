@@ -5,6 +5,7 @@ on:
       url: {required: true, type: string}
       tag: {required: true, type: string}
       name: {required: true, type: string}
+      sha256: {required: false, type: string, default: ""}
 permissions: {contents: write}
 concurrency:
   group: morphe-manager-extended-attach-release
@@ -13,10 +14,31 @@ jobs:
   attach:
     runs-on: ubuntu-latest
     steps:
-      - run: |
-          IFS=',' read -ra URLS <<< "${{ inputs.url }}"
-          : > "${{ inputs.name }}"
-          for u in "${URLS[@]}"; do curl -fL "$u" >> "${{ inputs.name }}"; done
-      - run: sha256sum "${{ inputs.name }}" && ls -lh "${{ inputs.name }}"
-      - env: {GH_TOKEN: "${{ github.token }}"}
-        run: gh release upload "${{ inputs.tag }}" "${{ inputs.name }}" --clobber --repo "${{ github.repository }}"
+      - env:
+          INPUT_URL: ${{ inputs.url }}
+          INPUT_NAME: ${{ inputs.name }}
+          INPUT_SHA256: ${{ inputs.sha256 }}
+        run: |
+          set -euo pipefail
+          echo "$INPUT_NAME" | grep -Eq '^[A-Za-z0-9._-]+\.apk$' || { echo "::error::Nom de fichier refusé : $INPUT_NAME"; exit 1; }
+          IFS=',' read -ra URLS <<< "$INPUT_URL"
+          : > "$INPUT_NAME"
+          for u in "${URLS[@]}"; do
+            case "$u" in https://*) ;; *) echo "::error::URL non HTTPS refusée"; exit 1;; esac
+            curl -fL "$u" >> "$INPUT_NAME"
+          done
+          test -s "$INPUT_NAME"
+          python3 -c "import zipfile,sys; z=zipfile.ZipFile(sys.argv[1]); assert 'AndroidManifest.xml' in z.namelist(), 'APK invalide'" "$INPUT_NAME"
+          sha256sum "$INPUT_NAME" | tee /tmp/sha.txt
+          if [ -n "$INPUT_SHA256" ]; then
+            echo "$INPUT_SHA256  $INPUT_NAME" | sha256sum -c - || { echo "::error::Empreinte SHA-256 différente de celle attendue, rien n'est publié"; exit 1; }
+          fi
+          ls -lh "$INPUT_NAME"
+      - env:
+          GH_TOKEN: ${{ github.token }}
+          INPUT_TAG: ${{ inputs.tag }}
+          INPUT_NAME: ${{ inputs.name }}
+        run: |
+          set -euo pipefail
+          echo "$INPUT_TAG" | grep -Eq '^[A-Za-z0-9._-]+$' || { echo "::error::Étiquette refusée : $INPUT_TAG"; exit 1; }
+          gh release upload "$INPUT_TAG" "$INPUT_NAME" --clobber --repo "$GITHUB_REPOSITORY"
