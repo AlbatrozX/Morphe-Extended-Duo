@@ -9,7 +9,7 @@
 
 SHA-256 : `faa71c95639a7e1f7f7b3c4d1512b35ee8c3919342581540357d0a28477b39e0`
 
-Préparé avec l’aide d’une IA et testé par moi-même.
+Préparé avec l'aide d'une IA et testé par moi-même.
 
 ## Morphe Manager Extended 2.8.5 — fenêtre de téléchargement propre, mode simple par défaut
 
@@ -22,7 +22,7 @@ Préparé avec l’aide d’une IA et testé par moi-même.
 
 SHA-256 : `8630a18d40e61c201c7e5bc7b233766a8162e768204a121a6483dd8247f85268`
 
-Préparé avec l’aide d’une IA et testé par moi-même.
+Préparé avec l'aide d'une IA et testé par moi-même.
 
 
 ## Morphe Manager Extended 2.8.4 — téléchargement manuel en fenêtre séparée
@@ -35,7 +35,7 @@ Préparé avec l’aide d’une IA et testé par moi-même.
 
 SHA-256 : `4226e38a2bb24e0469786357d4810d7e184c97198ef7c2e2b8e08af724dfe4d4`
 
-Préparé avec l’aide d’une IA et testé par moi-même.
+Préparé avec l'aide d'une IA et testé par moi-même.
 
 # English
 
@@ -165,7 +165,7 @@ Prepared with the help of an AI and tested by myself.
 
 - Version recommandée sélectionnée automatiquement, dernière APK téléchargée détectée, configuration JSON importable et exportable avec rappel de reconnexion au compte YouTube classique, retour arrière masqué en bas de l’écran, mentions « source inconnue » et Play Protect expliquées, compatibilité Android 10 et plus récent.
 
-Préparé avec l’aide d’une IA et testé par moi-même.
+Préparé avec l'aide d'une IA et testé par moi-même.
 
 ## Morphe Manager Extended 2.8.0 — automated beginner flow
 
@@ -177,7 +177,7 @@ Prepared with the help of an AI and tested by myself.
 
 - Carte MicroG courte, soit MicroG RE Lite, soit l’officiel, jamais les deux mélangés. Petit bouton « Vérifier les mises à jour » en haut de la carte, vérification automatique chaque semaine, bouton d’installation de la mise à jour seulement quand une mise à jour existe vraiment.
 
-Préparé avec l’aide d’une IA et testé par moi-même.
+Préparé avec l'aide d'une IA et testé par moi-même.
 
 ## Morphe Manager Extended 2.7.0 — simplified MicroG tab
 
@@ -189,7 +189,7 @@ Prepared with the help of an AI and tested by myself.
 
 - L’application s’appelle Morphe Manager Extended, plus Duo, et le dépôt public GitHub a été renommé en conséquence. PotHelper est bien l’application dédiée officielle de MorpheApp, téléchargée depuis son GitHub officiel.
 
-Préparé avec l’aide d’une IA et testé par moi-même.
+Préparé avec l'aide d'une IA et testé par moi-même.
 
 ## Morphe Manager Extended 2.5.0 — rename and MicroG gateway
 
@@ -201,7 +201,7 @@ Prepared with the help of an AI and tested by myself.
 
 - Section « PoToken (PotHelper) » dans l’onglet MicroG RE, juste sous les mises à jour MicroG : le bouton télécharge la dernière version officielle de PotHelper, vérifie son empreinte SHA-256, puis ouvre l’installateur Android. Application dédiée installée à côté de MicroG, sans fusion et sans intégration de clés.
 
-Préparé avec l’aide d’une IA et testé par moi-même.
+Préparé avec l'aide d'une IA et testé par moi-même.
 
 ## Morphe Manager Extended 2.4.0 — PoToken button
 
