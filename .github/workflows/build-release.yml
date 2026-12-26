@@ -1,0 +1,321 @@
+name: Bot Morphe Manager Extended automatique
+on:
+  workflow_dispatch:
+    inputs:
+      upstream_ref:
+        description: "Tag amont stable MorpheApp/morphe-manager (vide = dernière stable)"
+        required: false
+        default: ""
+      mode:
+        description: "dry-run = compiler et signer sans publier ; publish = publier si contrôles OK"
+        required: false
+        default: "dry-run"
+        type: choice
+        options: ["dry-run", "publish"]
+  schedule:
+    # Recherche de mise à jour quotidienne, pas en direct : tous les jours 05:17 UTC
+    - cron: "17 5 * * *"
+concurrency:
+  group: build-duo-${{ github.ref }}
+  cancel-in-progress: ${{ github.event_name == 'workflow_dispatch' }}
+permissions:
+  contents: read
+  packages: read
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    outputs:
+      ref: ${{ steps.up.outputs.ref }}
+      microg_ref: ${{ steps.up.outputs.microg_ref }}
+      skip: ${{ steps.up.outputs.skip }}
+      version: ${{ steps.up.outputs.version }}
+      code: ${{ steps.up.outputs.code }}
+      publish: ${{ steps.up.outputs.publish }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - name: Résoudre la version amont
+        id: up
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          INPUT_REF: ${{ inputs.upstream_ref }}
+          INPUT_MODE: ${{ inputs.mode }}
+          EVENT_NAME: ${{ github.event_name }}
+        run: |
+          set -euo pipefail
+          REF="$INPUT_REF"
+          if [ -z "$REF" ]; then
+            # releases/latest = dernière version stable uniquement, jamais une préversion.
+            REF=$(gh api repos/MorpheApp/morphe-manager/releases/latest --jq .tag_name)
+          fi
+          # Stable uniquement : un tag de développement ou une préversion est refusé.
+          echo "$REF" | grep -Eq '^v[0-9]+\.[0-9]+\.[0-9]+$' || { echo "::error::Tag amont non stable refusé : $REF"; exit 1; }
+          MREF=$(gh api repos/MorpheApp/MicroG-RE/releases/latest --jq .tag_name)
+          echo "$MREF" | grep -Eq '^[0-9]+\.[0-9]+\.[0-9]+$' || { echo "::error::Tag MicroG amont non stable refusé : $MREF"; exit 1; }
+          echo "ref=$REF" >> "$GITHUB_OUTPUT"
+          echo "microg_ref=$MREF" >> "$GITHUB_OUTPUT"
+          echo "Version amont stable : Morphe $REF / MicroG RE $MREF"
+          CHANGED=true
+          if [ -f bot/upstream-refs.txt ] && grep -qx "morphe=$REF" bot/upstream-refs.txt && grep -qx "microg=$MREF" bot/upstream-refs.txt; then CHANGED=false; fi
+          SKIP=false; PUBLISH=false
+          V=$(head -1 bot/version.txt); CODE=$(sed -n 2p bot/version.txt)
+          if [ "$EVENT_NAME" = "schedule" ]; then
+            if [ "$CHANGED" = "false" ]; then SKIP=true; else PUBLISH=true; fi
+          elif [ "$INPUT_MODE" = "publish" ]; then PUBLISH=true; fi
+          if [ "$PUBLISH" = "true" ] && [ "$CHANGED" = "true" ]; then
+            V=$(python3 -c "import sys; a=sys.argv[1].split('.'); a[-1]=str(int(a[-1])+1); print('.'.join(a))" "$V")
+            CODE=$((CODE+1)); printf '%s\n%s\n' "$V" "$CODE" > bot/version.txt
+          fi
+          if [ "$PUBLISH" = "true" ] && gh release view "manager-v$V" --repo "$GITHUB_REPOSITORY" >/dev/null 2>&1; then
+            echo "::error::Release manager-v$V déjà publiée, publication automatique refusée"; exit 1
+          fi
+          echo "skip=$SKIP" >> "$GITHUB_OUTPUT"
+          echo "publish=$PUBLISH" >> "$GITHUB_OUTPUT"
+          echo "version=$V" >> "$GITHUB_OUTPUT"
+          echo "code=$CODE" >> "$GITHUB_OUTPUT"
+          echo "Amont changé : $CHANGED ; publication : $PUBLISH ; version Extended : $V ($CODE)"
+      - name: Cloner l'amont officiel
+        if: steps.up.outputs.skip != 'true'
+        run: git clone --depth 1 --branch "${{ steps.up.outputs.ref }}" https://github.com/MorpheApp/morphe-manager.git upstream
+      - name: Cache persistant Gradle + JVM embarquee (petites modifications = incremental)
+        if: steps.up.outputs.skip != 'true'
+        uses: actions/cache@v4
+        with:
+          path: |
+            ~/.gradle/caches
+            ~/.gradle/wrapper
+            ~/.gradle/caches/morphe-embedded-jvm
+          key: duo-gradle-${{ steps.up.outputs.ref }}-${{ steps.up.outputs.microg_ref }}-${{ hashFiles('bot/patch-*.py', 'bot/overlay/**', 'bot/version.txt') }}
+          restore-keys: |
+            duo-gradle-${{ steps.up.outputs.ref }}-
+            duo-gradle-
+      - name: Appliquer les patchs Extended (BlazeFTL adapté, sans Skip APK signing)
+        if: steps.up.outputs.skip != 'true'
+        run: python3 bot/patch-extended.py upstream
+      - name: Intégrer MicroG RE (onglet navigation basse, page Morphe, paramètres MicroG)
+        if: steps.up.outputs.skip != 'true'
+        run: |
+          python3 bot/patch-microg.py upstream bot/overlay
+      - name: Embarquer MicroG RE officiel signe Morphe (seul reconnu par YouTube patche)
+        if: steps.up.outputs.skip != 'true'
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          MICROG_REF="${{ steps.up.outputs.microg_ref }}"
+          echo "MicroG officiel derniere version amont: $MICROG_REF"
+          mkdir -p upstream/app/src/main/assets/microg microg-dl
+          gh release download "$MICROG_REF" --repo MorpheApp/MicroG-RE --pattern "*noicon-arm64-v8a.apk" --dir microg-dl
+          test "$(find microg-dl -name '*.apk' | wc -l)" = "1" || { echo "::error::Un seul APK MicroG officiel attendu"; exit 1; }
+          APK=$(find microg-dl -name '*.apk' | head -1)
+          echo "MicroG officiel APK=$APK"
+          cp "$APK" microg-re-official.apk
+          cp "$APK" upstream/app/src/main/assets/microg/microg-re-extended.apk
+          PAGE=upstream/app/src/main/java/app/morphe/manager/ui/screen/microg/MicroGPage.kt
+          sed -i "s/EMBEDDED_VERSION = \"[^\"]*\"/EMBEDDED_VERSION = \"$MICROG_REF\"/" "$PAGE"
+          AAPT=$(ls $ANDROID_HOME/build-tools/*/aapt 2>/dev/null | tail -1)
+          APKSIGNER=$(ls $ANDROID_HOME/build-tools/*/apksigner 2>/dev/null | tail -1)
+          # Échec fermé : sans outil de vérification, on ne compile pas à l'aveugle.
+          test -n "$AAPT" && test -n "$APKSIGNER" || { echo "::error::aapt/apksigner introuvable, vérification MicroG impossible"; exit 1; }
+          if [ -n "$AAPT" ]; then
+            VC=$($AAPT dump badging microg-re-official.apk | sed -n "s/.*versionCode='\([0-9]*\)'.*/\1/p" | head -1)
+            PKG=$($AAPT dump badging microg-re-official.apk | sed -n "s/.*package: name='\([^']*\)'.*/\1/p" | head -1)
+            echo "MicroG package=$PKG versionCode=$VC"
+            test "$PKG" = "app.morphe.android.gms"
+            if [ -n "$VC" ]; then sed -i "s/EMBEDDED_VERSION_CODE = [0-9]*L/EMBEDDED_VERSION_CODE = ${VC}L/" "$PAGE"; fi
+          fi
+          $APKSIGNER verify --print-certs microg-re-official.apk | tee /tmp/microg-certs.txt
+          grep -qi "0b6c9515afb195fac59601696ba0a7907a0b217ccf720b43148427ccf64343e7" /tmp/microg-certs.txt
+          echo "Certificat MicroG officiel vérifié"
+          grep EMBEDDED_VERSION "$PAGE" | head -2
+      - name: Compiler (séquentiel, heap 2 Go)
+        if: steps.up.outputs.skip != 'true'
+        working-directory: upstream
+        env:
+          GITHUB_ACTOR: ${{ github.actor }}
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          sed -i 's/-Xmx4096m/-Xmx2048m/' gradle.properties || true
+          ./gradlew :app:assembleRelease --max-workers=2 --build-cache --console=plain
+      - name: Renommer l'APK
+        if: steps.up.outputs.skip != 'true'
+        run: |
+          test "$(find upstream/app/build/outputs -name '*.apk' | wc -l)" = "1" || { echo "::error::Un seul APK compilé attendu"; exit 1; }
+          APK=$(find upstream/app/build/outputs -name '*.apk' | head -1)
+          echo "APK=$APK"
+          V=$(head -1 bot/version.txt)
+          cp "$APK" "Morphe-Manager-Extended-$V-unsigned.apk"
+          sha256sum "Morphe-Manager-Extended-$V-unsigned.apk" > SHA256SUMS-unsigned.txt
+          AAPT=$(ls $ANDROID_HOME/build-tools/*/aapt | tail -1)
+          BADGING=$($AAPT dump badging "Morphe-Manager-Extended-$V-unsigned.apk" | head -1)
+          echo "$BADGING"
+          CODE=$(sed -n 2p bot/version.txt)
+          echo "$BADGING" | grep -q "package: name='com.albatrozx.morpheextendedduo' versionCode='$CODE' versionName='$V'" || { echo "::error::Paquet ou version de l'APK différent de version.txt"; exit 1; }
+          python3 - "$V" <<'PY'
+          import sys, zipfile, pathlib
+          v=sys.argv[1]; apk=f"Morphe-Manager-Extended-{v}-unsigned.apk"
+          z=zipfile.ZipFile(apk); names=z.namelist()
+          assert "assets/microg/microg-re-extended.apk" in names, "asset MicroG absent"
+          assert z.getinfo("assets/microg/microg-re-extended.apk").file_size > 1000000
+          page=pathlib.Path("upstream/app/src/main/java/app/morphe/manager/ui/screen/microg/MicroGPage.kt").read_text()
+          for needle in ["accountManagerFragment","OLD_MICROG_PKG","ON_RESUME","SHA-256","OFFICIAL_MICROG_CERT_SHA256","LITE_MICROG_CERT_SHA256","MicroG RE Lite reconnu","Téléchargement PotHelper officiel","Informations de l'add-on","showAddonInfo","com.albatrozx.microg_re_lite.ROLE","LITE_FEED_URL","api.github.com/repos/MorpheApp/PotHelper/releases/latest","bouton puzzle","Migration depuis les versions officielles"]:
+              assert needle in page, needle
+          pill=pathlib.Path("upstream/app/src/main/java/app/morphe/manager/ui/screen/shared/FloatingPillBar.kt").read_text()
+          pm=open("bot/patch-microg.py").read()
+          for needle in ["Mise à jour Morphe Manager Extended disponible","Version $it prête à installer","ExtendedDownloadActivity","Petit tutoriel","un seul écran","Télécharger l’APK","pas de menu de choix de version","beginApkSearch(item, recommended?.target?.version)","downloadWindowLauncher","Fenêtre de téléchargement fermée","expertModeUserChosen","mode simple par défaut","appuie sur « Ignorer » et ne désinstalle pas MicroG"]:
+              assert needle in pm, needle
+          assert "showTutorial" not in pm
+          assert "Cortex détecté" not in page and "cortexStatus" not in page
+          assert "appuie sur « Ignorer »" in page
+          assert "Migration depuis les versions officielles" in page
+          dl=pathlib.Path("upstream/app/src/main/java/app/morphe/manager/ui/screen/home/ExtendedDownloadActivity.kt").read_text()
+          for needle in ["petit bandeau discret","RESULT_CANCELED","RESULT_OK","onBackPressed","canGoBack"]:
+              assert needle in dl, needle
+          for needle in ["TextAutoSize","needed.map { it.value }","showLabel = true"]:
+              assert needle in pill, needle
+          cards=pathlib.Path("upstream/app/src/main/java/app/morphe/manager/ui/screen/home/HomeAppCards.kt").read_text()
+          assert "duoMicroGVariant" in cards and "MicroG RE Lite reconnu" in cards
+          import hashlib
+          asset = z.read("assets/microg/microg-re-extended.apk")
+          official = pathlib.Path("microg-re-official.apk").read_bytes()
+          assert hashlib.sha256(asset).digest() == hashlib.sha256(official).digest(), "asset MicroG embarqué différent de l'officiel vérifié"
+          src = pathlib.Path("upstream/app/src/main/java")
+          assert not any("Cortex détecté" in f.read_text(encoding="utf-8", errors="ignore") for f in src.rglob("*.kt")), "mention Cortex détecté dans les sources"
+          print("cohérence OK", v, len(names))
+          PY
+      - uses: actions/upload-artifact@v4
+        if: steps.up.outputs.skip != 'true'
+        with:
+          name: morphe-manager-extended-unsigned
+          path: |
+            Morphe-Manager-Extended-*-unsigned.apk
+
+      - name: Résumé compilation sans secret
+        if: steps.up.outputs.skip != 'true'
+        run: |
+          {
+            echo "## Compilation de contrôle réussie"
+            echo ""
+            echo "- Morphe amont stable : ${{ steps.up.outputs.ref }}"
+            echo "- MicroG RE amont stable : ${{ steps.up.outputs.microg_ref }}"
+            echo "- Version Extended compilée : $(head -1 bot/version.txt) (code $(sed -n 2p bot/version.txt))"
+            echo "- Signature isolée ensuite dans l'environnement release ; publication seulement si tous les contrôles réussissent."
+          } >> "$GITHUB_STEP_SUMMARY"
+  sign-release:
+    name: Signer et publier automatiquement
+    needs: build
+    if: needs.build.outputs.skip != 'true' && github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    environment: release
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/download-artifact@v4
+        with:
+          name: morphe-manager-extended-unsigned
+      - name: Signer avec la clé stable de Lucas (environnement release seulement)
+        env:
+          MANAGER_KEYSTORE_BASE64: ${{ secrets.MANAGER_KEYSTORE_BASE64 }}
+          MANAGER_KEYSTORE_PASSWORD: ${{ secrets.MANAGER_KEYSTORE_PASSWORD }}
+          MANAGER_KEY_PASSWORD: ${{ secrets.MANAGER_KEY_PASSWORD }}
+          MANAGER_KEY_ALIAS: ${{ secrets.MANAGER_KEY_ALIAS }}
+          VERSION: ${{ needs.build.outputs.version }}
+        run: |
+          set -euo pipefail
+          test -n "$MANAGER_KEYSTORE_BASE64" && test -n "$MANAGER_KEYSTORE_PASSWORD" && test -n "$MANAGER_KEY_ALIAS"
+          umask 077
+          printf '%s' "$MANAGER_KEYSTORE_BASE64" | base64 -d > "$RUNNER_TEMP/manager.keystore"
+          BT=$(ls -d "$ANDROID_HOME"/build-tools/* | sort -V | tail -1)
+          "$BT/zipalign" -f -p 4 "Morphe-Manager-Extended-$VERSION-unsigned.apk" "$RUNNER_TEMP/aligned.apk"
+          "$BT/apksigner" sign --ks "$RUNNER_TEMP/manager.keystore" --ks-key-alias "$MANAGER_KEY_ALIAS" \
+            --ks-pass env:MANAGER_KEYSTORE_PASSWORD --key-pass env:MANAGER_KEY_PASSWORD \
+            --v1-signing-enabled false --v2-signing-enabled true --v3-signing-enabled true \
+            --out "Morphe-Manager-Extended-$VERSION.apk" "$RUNNER_TEMP/aligned.apk"
+          rm -f "$RUNNER_TEMP/manager.keystore" "$RUNNER_TEMP/aligned.apk" "Morphe-Manager-Extended-$VERSION-unsigned.apk"
+          "$BT/apksigner" verify --verbose --print-certs "Morphe-Manager-Extended-$VERSION.apk" | tee verify.txt
+          grep -qi "SHA-256 digest: 9421d43c86a4497bdd3b3d9fe89dcee35f39b18195b31ea5ad16621e31c7af5e" verify.txt
+          AAPT="$BT/aapt"; BADGING=$("$AAPT" dump badging "Morphe-Manager-Extended-$VERSION.apk" | head -1); echo "$BADGING"
+          echo "$BADGING" | grep -q "package: name='com.albatrozx.morpheextendedduo' versionCode='${{ needs.build.outputs.code }}' versionName='$VERSION'"
+          sha256sum "Morphe-Manager-Extended-$VERSION.apk" > SHA256SUMS.txt
+          cat SHA256SUMS.txt
+      - uses: actions/upload-artifact@v4
+        if: needs.build.outputs.publish != 'true'
+        with:
+          name: morphe-manager-extended-signed-dry-run
+          path: |
+            Morphe-Manager-Extended-*.apk
+            SHA256SUMS.txt
+      - name: Publier release, flux OTA et vitrine
+        if: needs.build.outputs.publish == 'true'
+        env:
+          GH_TOKEN: ${{ github.token }}
+          VERSION: ${{ needs.build.outputs.version }}
+          CODE: ${{ needs.build.outputs.code }}
+          REF: ${{ needs.build.outputs.ref }}
+          MREF: ${{ needs.build.outputs.microg_ref }}
+        run: |
+          set -euo pipefail
+          APK="Morphe-Manager-Extended-$VERSION.apk"; SIZE=$(stat -c%s "$APK"); SHA=$(cut -d' ' -f1 SHA256SUMS.txt)
+          export APK SIZE SHA
+          cat > notes.md <<EOF
+          # Français
+
+          Morphe Manager Extended $VERSION, basée sur Morphe Manager officielle $REF et MicroG RE officielle $MREF.
+
+          - Modifications établies de Lucas réappliquées automatiquement par le bot.
+          - MicroG RE Lite par défaut, PotHelper officiel en bouton séparé.
+          - Signature stable identique aux versions précédentes : installation par-dessus sans désinstaller.
+          - SHA-256 : \`$SHA\`
+
+          Préparé avec l'aide d'une IA et testé par moi-même.
+
+          # English
+
+          Morphe Manager Extended $VERSION, based on official Morphe Manager $REF and official MicroG RE $MREF.
+
+          - Lucas's established modifications reapplied automatically by the bot.
+          - MicroG RE Lite by default, official PotHelper as a separate button.
+          - Same stable signature as previous versions: installs over them without uninstalling.
+          - SHA-256: \`$SHA\`
+
+          Prepared with the help of an AI and tested by myself.
+          EOF
+          gh release create "manager-v$VERSION" "$APK" SHA256SUMS.txt --repo "$GITHUB_REPOSITORY" --title "Morphe Manager Extended $VERSION" --notes-file notes.md
+          OLD=$(cat VERSION)
+          python3 - <<'PY'
+          import json,os,datetime,pathlib
+          v=os.environ['VERSION'];sha=os.environ['SHA'];size=int(os.environ['SIZE']);apk=os.environ['APK']
+          data={"created_at":datetime.datetime.now(datetime.timezone.utc).isoformat(),"description":f"Morphe Manager Extended {v} — mise à jour automatique depuis Morphe officielle {os.environ['REF']}, modifications établies réappliquées, MicroG RE Lite par défaut.","download_url":f"https://github.com/{os.environ['GITHUB_REPOSITORY']}/releases/download/manager-v{v}/{apk}","version":v,"sha256":sha,"size":size}
+          for f in ['duo-release-stable.json','duo-release-preview.json']: pathlib.Path(f).write_text(json.dumps(data,ensure_ascii=False)+'\n')
+          pathlib.Path('VERSION').write_text(v+'\n')
+          pathlib.Path('bot/version.txt').write_text(v+'\n'+os.environ['CODE']+'\n')
+          pathlib.Path('bot/upstream-refs.txt').write_text(f"morphe={os.environ['REF']}\nmicrog={os.environ['MREF']}\n")
+          PY
+          if [ "$OLD" != "$VERSION" ]; then sed -i "s/$OLD/$VERSION/g" index.html README.md CHANGELOG.md || true; fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add duo-release-stable.json duo-release-preview.json VERSION SHA256SUMS.txt bot/version.txt bot/upstream-refs.txt index.html README.md CHANGELOG.md
+          git commit -m "Morphe Manager Extended $VERSION automatique (Morphe $REF, MicroG RE $MREF) [skip ci]"
+          git fetch origin main; git rebase origin/main; git push origin HEAD:main
+  alert:
+    name: Alerte visible en cas d'échec
+    needs: [build, sign-release]
+    if: always() && contains(needs.*.result, 'failure')
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    permissions:
+      issues: write
+    steps:
+      - name: Ouvrir ou commenter l'alerte
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          RUN_URL: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}
+        run: |
+          set -euo pipefail
+          TITLE="Bot Morphe Manager Extended en échec : rien de cassé publié"
+          BODY="Le bot automatique a échoué avant publication complète. La version publique actuelle reste en place. Détail : $RUN_URL"
+          NUM=$(gh issue list --repo "$GITHUB_REPOSITORY" --state open --search "in:title \"Bot Morphe Manager Extended en échec\"" --json number --jq '.[0].number // empty')
+          if [ -n "$NUM" ]; then gh issue comment "$NUM" --repo "$GITHUB_REPOSITORY" --body "$BODY"; else gh issue create --repo "$GITHUB_REPOSITORY" --title "$TITLE" --body "$BODY"; fi
