@@ -1,3 +1,3 @@
 User-agent: *
 Allow: /
-Sitemap: https://albatrozx.github.io/Morphe-Extended-Duo/sitemap.xml
+Sitemap: https://albatrozx.github.io/Morphe-Manager-Extended/sitemap.xml
