@@ -1,6 +1,6 @@
 # Français
 
-**Morphe Manager Extended 2.8.4 — Morphe stable, MicroG RE Lite par défaut, MicroG RE officiel embarqué en secours, bouton PotHelper officiel, patchs preview sélectionnables**
+**Morphe Manager Extended 2.8.5 — Morphe stable, MicroG RE Lite par défaut, MicroG RE officiel embarqué en secours, bouton PotHelper officiel, patchs preview sélectionnables**
 
 Préparé avec l’aide d’une IA et testé par moi-même.
 
@@ -9,7 +9,9 @@ Fork non officiel de Lucas Soboul (AlbatrozX) : **Morphe Manager Extended** (anc
 - Interface Morphe Manager classique, onglet **MicroG RE** en navigation basse.
 - **Tiroir add-on** : dans l’onglet MicroG RE, le bouton puzzle « Informations de l’add-on », à droite de « Vérifier les mises à jour », ouvre et referme le détail de l’application complémentaire MicroG RE Lite : état réel, déclaration add-on lue dans l’APK, architecture et Android du téléphone, compatibilité Morphe et patchs.
 - **Téléchargement de la version recommandée** : plus de menu « Besoin d’aide pour trouver l’APK ? » ni de menu de choix de version, la version recommandée est sélectionnée automatiquement. Le bouton « Télécharger » ouvre un petit tutoriel, puis le bouton « Télécharger l’APK » en bas ouvre la page du site dans une fenêtre internet séparée, à côté de l’application et en mode WebView Android, à la place du navigateur : on descend soi-même jusqu’au bouton « Télécharger » de la page et on appuie dessus manuellement. Si la bonne version est déjà dans Téléchargements, elle est réutilisée directement, sans retéléchargement. Après le patchage et l’installation, l’écran de réussite rappelle la reconnexion au compte YouTube classique dans MicroG, dans tous les cas. « Optimiser pour mon architecture » et « Boost installation / RAM » sont cochés par défaut dans les paramètres du patcher.
-- **MicroG RE Lite par défaut** : quand aucun MicroG n'est installé, « Installer MicroG RE Lite » et l'étape 2 de « Tout préparer automatiquement » téléchargent MicroG RE Lite, le projet de Lucas lié à son GitHub (AlbatrozX/MicroG-RE-Lite), empreinte SHA-256 vérifiée. Le MicroG RE officiel (Morphe MicroG) embarqué n'est plus installé en silence : il reste uniquement en secours clairement étiqueté dans les paramètres avancés masqués / retour arrière. YouTube patché peut afficher un avertissement de signature avec Lite : c'est normal.
+- **MicroG RE Lite par défaut** : quand aucun MicroG n'est installé, « Installer MicroG RE Lite » et l'étape 2 de « Tout préparer automatiquement » téléchargent MicroG RE Lite, le projet de Lucas lié à son GitHub (AlbatrozX/MicroG-RE-Lite), empreinte SHA-256 vérifiée. Le MicroG RE officiel (Morphe MicroG) embarqué n'est plus installé en silence : il reste uniquement en secours clairement étiqueté dans les paramètres avancés masqués / retour arrière. Si YouTube patché affiche « Le MicroG installé n’est pas recommandé par Morphe », c’est normal avec MicroG RE Lite : appuie sur « Ignorer » et ne désinstalle pas MicroG, parce que les patchs Morphe officiels attendent le certificat du MicroG RE officiel alors que Lite est signée par Lucas. Aucun contournement de signature n’est intégré.
+- **Migration depuis les versions officielles** : Morphe Manager Extended s’installe à côté du Morphe Manager officiel sans le remplacer ni effacer sa configuration, parce que les paquets sont différents ; ses propres mises à jour s’installent par-dessus lui-même. MicroG RE Lite a le même paquet que le MicroG RE officiel mais une signature différente, donc Android interdit l’installation par-dessus : passer de l’un à l’autre demande une désinstallation, avec perte des comptes MicroG puis reconnexion. L’onglet MicroG RE détecte les versions officielles, explique la marche à suivre et permet de sauvegarder la configuration Extended avant toute désinstallation.
+- **Mode simple par défaut** : le mode expert est désactivé par défaut, avec la version recommandée et la présélection recommandée des patchs ; un choix expert explicite dans les paramètres est ensuite conservé.
 - MicroG RE **invisible** : variante sans icône, pas de page d'accueil, service géré depuis Morphe Manager Extended, sous-paramètres seulement (chaque bouton ouvre son écran précis).
 - **Versions** : Morphe Manager stable + MicroG RE Extended recompilé depuis la dernière dev officielle (8.0.0-dev.1, package `app.morphe.android.gms`), aucun choix de canal ; sélection des patchs preview conservée dans Sources.
 - **Asset MicroG-RE-Extended.apk en release** : secours manuel seulement, au cas où. Normalement MicroG s'installe depuis Morphe Manager Extended. Clone Extended signé Lucas Soboul (pas la signature officielle), bouton Huawei masqué, service Huawei d'origine conservé.
@@ -27,7 +29,7 @@ Licence : GPL-3.0 (base Morphe Manager), MicroG RE Apache-2.0.
 
 # English
 
-**Morphe Manager Extended 2.8.4 — stable Morphe, MicroG RE Lite by default, embedded official MicroG RE as fallback, official PotHelper button, selectable preview patches**
+**Morphe Manager Extended 2.8.5 — stable Morphe, MicroG RE Lite by default, embedded official MicroG RE as fallback, official PotHelper button, selectable preview patches**
 
 Prepared with the help of an AI and tested by myself.
 
