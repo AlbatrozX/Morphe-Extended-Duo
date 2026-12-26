@@ -1,5 +1,19 @@
 # Français
 
+## Morphe Manager Extended 2.8.5 — fenêtre de téléchargement propre, mode simple par défaut
+
+- La fenêtre internet séparée de téléchargement est corrigée : plus de grand bandeau noir cassé en haut ni de page coincée derrière la barre d’état. Elle affiche seulement un petit bandeau discret « Retour sur Morphe Manager Extended », propre et sous la barre d’état, sans gros bouton.
+- Fermer cette fenêtre, ou revenir en arrière quand la page ne peut plus reculer, ramène proprement à l’étape de téléchargement : le parcours de patchage et l’application restent ouverts, et on peut rouvrir la page quand on veut. Quand le téléchargement est lancé depuis la page, le fichier continue d’être repris automatiquement pour continuer le patch.
+- Le mode expert est désactivé par défaut : les nouvelles installations démarrent en mode simple, avec la version recommandée sélectionnée automatiquement et la présélection recommandée des patchs. Un ancien état hérité en mode expert repasse en mode simple une seule fois ; ensuite, si l’utilisateur active lui-même le mode expert dans les paramètres, son choix explicite est conservé et n’est plus écrasé.
+- L’avertissement de YouTube patché est expliqué clairement dans l’application : si YouTube affiche « Le MicroG installé n’est pas recommandé par Morphe », c’est normal avec MicroG RE Lite, parce que les patchs Morphe officiels attendent le certificat du MicroG RE officiel alors que MicroG RE Lite est signée par Lucas. Il faut appuyer sur « Ignorer » et ne pas désinstaller MicroG. Aucun contournement de signature n’est intégré.
+- Aide à la migration depuis les versions officielles, dans l’onglet MicroG RE : Morphe Manager Extended s’installe à côté du Morphe Manager officiel sans le remplacer ni effacer sa configuration, parce que les paquets sont différents, et ses propres mises à jour s’installent par-dessus lui-même. MicroG RE Lite, elle, a le même paquet que le MicroG RE officiel mais une signature différente : Android interdit donc l’installation par-dessus, et passer de l’un à l’autre demande une désinstallation, avec perte des comptes MicroG puis reconnexion. L’application détecte les versions officielles, explique la marche à suivre et permet de sauvegarder la configuration Extended avant toute désinstallation.
+- MicroG RE Lite n’est pas modifiée par cette version.
+
+SHA-256 : `8630a18d40e61c201c7e5bc7b233766a8162e768204a121a6483dd8247f85268`
+
+Préparé avec l’aide d’une IA et testé par moi-même.
+
+
 ## Morphe Manager Extended 2.8.4 — téléchargement manuel en fenêtre séparée
 
 - Le parcours de téléchargement redevient simple et manuel, comme dans l’application d’origine : après le clic sur « Télécharger », au moment de chercher l’APK, une fenêtre affiche un petit tutoriel qui explique où cliquer, puis le bouton « Télécharger l’APK » en bas ouvre le lien d’origine dans une fenêtre internet séparée, à côté de l’application, en mode WebView Android à la place du navigateur.
@@ -13,6 +27,19 @@ SHA-256 : `4226e38a2bb24e0469786357d4810d7e184c97198ef7c2e2b8e08af724dfe4d4`
 Préparé avec l’aide d’une IA et testé par moi-même.
 
 # English
+
+## Morphe Manager Extended 2.8.5 — clean download window, simple mode by default
+
+- The separate internet download window is fixed: no more big broken black banner at the top and no page stuck behind the status bar. It only shows a small, discreet “Retour sur Morphe Manager Extended” banner, clean and below the status bar, with no big button.
+- Closing this window, or going back when the page cannot go back any further, returns cleanly to the download step: the patching flow and the application stay open, and the page can be reopened whenever needed. When the download is started from the page, the file is still resumed automatically to continue patching.
+- Expert mode is off by default: new installations start in simple mode, with the recommended version selected automatically and the recommended patch preselection. An inherited expert-mode state is switched back to simple mode once; after that, if the user enables expert mode themselves in the settings, their explicit choice is kept and is no longer overwritten.
+- The patched YouTube warning is explained clearly in the application: if YouTube shows “Le MicroG installé n’est pas recommandé par Morphe”, that is normal with MicroG RE Lite, because the official Morphe patches expect the official MicroG RE certificate while MicroG RE Lite is signed by Lucas. Tap “Ignorer” and do not uninstall MicroG. No signature bypass is included.
+- Migration help from the official versions, in the MicroG RE tab: Morphe Manager Extended installs beside the official Morphe Manager without replacing it or erasing its configuration, because the packages are different, and its own updates install over itself. MicroG RE Lite, however, has the same package as the official MicroG RE but a different signature: Android therefore forbids installing over it, and switching from one to the other requires uninstalling, with loss of the MicroG accounts and then signing in again. The application detects the official versions, explains the steps and lets you save the Extended configuration before any uninstall.
+- MicroG RE Lite is not changed by this version.
+
+SHA-256: `8630a18d40e61c201c7e5bc7b233766a8162e768204a121a6483dd8247f85268`
+
+Prepared with the help of an AI and tested by myself.
 
 ## Morphe Manager Extended 2.8.4 — manual download in a separate window
 
