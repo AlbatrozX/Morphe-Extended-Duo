@@ -1,5 +1,27 @@
 # Français
 
+## Morphe Manager Extended 2.8.3 — page de téléchargement direct intégrée
+
+- Quand le site bloque le téléchargement automatique, la WebView interne n'ouvre plus la page de variante pleine de publicités (TikTok et autres encarts qui déconnent). Elle ouvre directement, physiquement et visiblement, la page de téléchargement direct après le bouton « Télécharger » : c'est cette ouverture réelle que le site prend en compte (cookies, compte à rebours, validation de la page).
+- Publicités et liens externes bloqués dans la page intégrée : impossible de sortir vers TikTok ou une autre application, les encarts publicitaires sont masqués et le vrai bouton de téléchargement est mis en évidence et amené sous les yeux.
+- Dès que le site sert le fichier, il est capté avec les cookies de la page et repris automatiquement pour continuer le patch, sans navigateur externe et sans contrôle anti-robot contourné.
+- MicroG RE Lite n'est pas touchée par cette version.
+
+Préparé avec l'aide d'une IA et testé par moi-même.
+
+# English
+
+## Morphe Manager Extended 2.8.3 — embedded direct download page
+
+- When the site blocks automatic downloading, the internal WebView no longer opens the variant page full of ads (TikTok and other broken ad slots). It opens directly, physically and visibly, the direct download page after the “Download” button: that real opening is what the site takes into account (cookies, countdown, page validation).
+- Ads and external links are blocked inside the embedded page: no way out to TikTok or another app, ad slots are hidden and the real download button is highlighted and scrolled into view.
+- As soon as the site serves the file, it is captured with the page cookies and automatically resumed for patching, with no external browser and no anti-bot control bypassed.
+- MicroG RE Lite is not touched by this version.
+
+Prepared with the help of an AI and tested by myself.
+
+# Français
+
 ## Morphe Manager Extended 2.8.2 — annonce accueil, tiroir add-on, téléchargement direct
 
 - Annonce de mise à jour restaurée en haut de l'écran d'accueil, comme à l'origine : « Mise à jour Morphe Manager Extended disponible », avec la version prête à installer affichée. La vérification se fait au lancement, même si les mises à jour automatiques sont désactivées.
