@@ -1,5 +1,16 @@
 # Français
 
+## Morphe Manager Extended 2.8.6 — un seul écran de téléchargement
+
+- Les deux écrans de téléchargement qui se suivaient sont combinés en un seul : un seul encadré bleu réunit l’information et le petit tutoriel, et un seul appui sur « Télécharger l’APK » ouvre directement la fenêtre internet séparée, à côté de l’application, en mode WebView.
+- Dans cette fenêtre, on descend soi-même jusqu’au bouton « Télécharger » de la page et on appuie dessus manuellement, puis le fichier est repris automatiquement pour continuer le patch. Le petit bandeau discret « Retour sur Morphe Manager Extended » est toujours là.
+- Les boutons « Choisir le fichier moi-même » et « Annuler » restent présents, ainsi que l’avertissement « source inconnue », qui est normal hors Play Store.
+- Le reste n’a pas été touché : version recommandée sélectionnée automatiquement, sans menu de choix de version, mode simple par défaut, MicroG RE Lite par défaut. MicroG RE Lite n’est pas modifiée par cette version.
+
+SHA-256 : `faa71c95639a7e1f7f7b3c4d1512b35ee8c3919342581540357d0a28477b39e0`
+
+Préparé avec l’aide d’une IA et testé par moi-même.
+
 ## Morphe Manager Extended 2.8.5 — fenêtre de téléchargement propre, mode simple par défaut
 
 - La fenêtre internet séparée de téléchargement est corrigée : plus de grand bandeau noir cassé en haut ni de page coincée derrière la barre d’état. Elle affiche seulement un petit bandeau discret « Retour sur Morphe Manager Extended », propre et sous la barre d’état, sans gros bouton.
@@ -27,6 +38,17 @@ SHA-256 : `4226e38a2bb24e0469786357d4810d7e184c97198ef7c2e2b8e08af724dfe4d4`
 Préparé avec l’aide d’une IA et testé par moi-même.
 
 # English
+
+## Morphe Manager Extended 2.8.6 — a single download screen
+
+- The two download screens that followed one another are combined into one: a single blue box holds both the information and the small tutorial, and a single tap on “Télécharger l’APK” opens the separate internet window directly, beside the application, in WebView mode.
+- In that window, you scroll down yourself to the page’s “Télécharger” button and tap it manually, then the file is resumed automatically to continue patching. The small, discreet “Retour sur Morphe Manager Extended” banner is still there.
+- The “Choisir le fichier moi-même” and “Annuler” buttons are still there, as is the “source inconnue” warning, which is normal outside the Play Store.
+- Nothing else was touched: recommended version selected automatically, no version-choice menu, simple mode by default, MicroG RE Lite by default. MicroG RE Lite is not changed by this version.
+
+SHA-256: `faa71c95639a7e1f7f7b3c4d1512b35ee8c3919342581540357d0a28477b39e0`
+
+Prepared with the help of an AI and tested by myself.
 
 ## Morphe Manager Extended 2.8.5 — clean download window, simple mode by default
 
