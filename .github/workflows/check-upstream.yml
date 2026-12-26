@@ -18,6 +18,7 @@ jobs:
         env:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         run: |
-          echo "Morphe Manager amont: $(gh api repos/MorpheApp/morphe-manager/releases/latest --jq .tag_name)"
-          echo "MicroG RE amont: $(gh api repos/MorpheApp/MicroG-RE/releases?per_page=1 --jq .[0].tag_name)"
-          echo "Si nouvelle version: les workflows Morphe Manager Extended et MicroG RE Lite recompilent et publient leurs mises à jour signées."
+          echo "Morphe Manager amont stable : $(gh api repos/MorpheApp/morphe-manager/releases/latest --jq .tag_name)"
+          echo "MicroG RE amont stable : $(gh api repos/MorpheApp/MicroG-RE/releases/latest --jq .tag_name)"
+          echo "Version publique actuelle : $(jq -r .version duo-release-stable.json 2>/dev/null || echo inconnue)"
+          echo "Ce contrôle ne publie rien : en cas de nouvelle version amont stable, la compilation de contrôle privée se lance, puis la signature avec la clé stable de Lucas, la release publique et le flux de mise à jour restent manuels. Aucune version cassée ne peut partir toute seule."
