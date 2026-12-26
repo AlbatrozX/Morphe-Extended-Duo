@@ -1,6 +1,6 @@
 # Français
 
-**Morphe Manager Extended 2.8.5 — Morphe stable, MicroG RE Lite par défaut, MicroG RE officiel embarqué en secours, bouton PotHelper officiel, patchs preview sélectionnables**
+**Morphe Manager Extended 2.8.6 — Morphe stable, MicroG RE Lite par défaut, MicroG RE officiel embarqué en secours, bouton PotHelper officiel, patchs preview sélectionnables**
 
 Préparé avec l’aide d’une IA et testé par moi-même.
 
@@ -29,7 +29,7 @@ Licence : GPL-3.0 (base Morphe Manager), MicroG RE Apache-2.0.
 
 # English
 
-**Morphe Manager Extended 2.8.5 — stable Morphe, MicroG RE Lite by default, embedded official MicroG RE as fallback, official PotHelper button, selectable preview patches**
+**Morphe Manager Extended 2.8.6 — stable Morphe, MicroG RE Lite by default, embedded official MicroG RE as fallback, official PotHelper button, selectable preview patches**
 
 Prepared with the help of an AI and tested by myself.
 
